@@ -1,0 +1,128 @@
+{
+  "$schema": "gacha-pools-schema",
+  "version": "1.0.0",
+  "pityConfig": {
+    "_comment": "Pity counter gắn với tài khoản, không reset khi đổi pool.",
+    "softPityThreshold": 70,
+    "softPityBonusPerPull": 0.03,
+    "hardPityThreshold": 90,
+    "hardPityGuaranteedMinRarity": "SSR",
+    "urPityThreshold": 180,
+    "urPityGuaranteed": true
+  },
+  "costConfig": {
+    "singlePull": { "gem": 160 },
+    "tenPull": { "gem": 1440, "discount": "1 pull miễn phí" },
+    "dailyFreePull": {
+      "enabled": true,
+      "resetHour": 0,
+      "currency": "ticket_basic",
+      "amount": 1
+    }
+  },
+  "pools": [
+    {
+      "id": "pool_standard",
+      "name": "Standard Banner",
+      "type": "Permanent",
+      "isActive": true,
+      "startDate": null,
+      "endDate": null,
+      "description": "Pool vĩnh cửu — luôn mở, không giới hạn thời gian.",
+      "rateTable": [
+        { "rarity": "N",   "baseRate": 0.60 },
+        { "rarity": "R",   "baseRate": 0.25 },
+        { "rarity": "SR",  "baseRate": 0.10 },
+        { "rarity": "SSR", "baseRate": 0.04 },
+        { "rarity": "UR",  "baseRate": 0.01 }
+      ],
+      "cardPool": {
+        "N":   ["card_001", "card_002", "card_003"],
+        "R":   ["card_004", "card_005", "card_006"],
+        "SR":  ["card_007", "card_008"],
+        "SSR": ["card_009"],
+        "UR":  ["card_010"]
+      },
+      "guarantees": [],
+      "pityCounterKey": "pity_standard",
+      "notes": "Pool cơ bản cho người mới. Không có featured card."
+    },
+    {
+      "id": "pool_fire_festival",
+      "name": "Fire Festival Banner",
+      "type": "Limited",
+      "isActive": true,
+      "startDate": "2026-11-20T00:00:00Z",
+      "endDate": "2026-12-04T23:59:59Z",
+      "description": "Banner sự kiện lửa — tỉ lệ UR Emberlord Kairos tăng gấp đôi.",
+      "rateTable": [
+        { "rarity": "N",   "baseRate": 0.55 },
+        { "rarity": "R",   "baseRate": 0.25 },
+        { "rarity": "SR",  "baseRate": 0.11 },
+        { "rarity": "SSR", "baseRate": 0.05 },
+        { "rarity": "UR",  "baseRate": 0.04 }
+      ],
+      "cardPool": {
+        "N":   ["card_001", "card_002", "card_003"],
+        "R":   ["card_004", "card_005", "card_006"],
+        "SR":  ["card_007"],
+        "SSR": ["card_009"],
+        "UR":  ["card_010"]
+      },
+      "guarantees": [
+        {
+          "type": "FeaturedGuarantee",
+          "description": "Mỗi UR rơi ra từ banner này, 100% là card_010 (Emberlord Kairos).",
+          "targetRarity": "UR",
+          "featuredCardId": "card_010",
+          "guaranteePercent": 1.0
+        },
+        {
+          "type": "FirstTimePull",
+          "description": "Lần 10-pull đầu tiên trên banner này đảm bảo ít nhất 1 SR.",
+          "triggerCondition": "firstTenPull",
+          "guaranteedMinRarity": "SR"
+        }
+      ],
+      "pityCounterKey": "pity_fire_festival",
+      "notes": "Limited banner — card_010 không xuất hiện trong pool Standard sau event."
+    },
+    {
+      "id": "pool_beginner",
+      "name": "Beginner's Journey",
+      "type": "Beginner",
+      "isActive": true,
+      "startDate": null,
+      "endDate": null,
+      "description": "Chỉ dùng được 1 lần, dành cho người mới. Giá giảm 50%, đảm bảo 1 SR+.",
+      "rateTable": [
+        { "rarity": "N",   "baseRate": 0.45 },
+        { "rarity": "R",   "baseRate": 0.30 },
+        { "rarity": "SR",  "baseRate": 0.18 },
+        { "rarity": "SSR", "baseRate": 0.06 },
+        { "rarity": "UR",  "baseRate": 0.01 }
+      ],
+      "cardPool": {
+        "N":   ["card_001", "card_002", "card_003"],
+        "R":   ["card_004", "card_005", "card_006"],
+        "SR":  ["card_007", "card_008"],
+        "SSR": ["card_009"],
+        "UR":  ["card_010"]
+      },
+      "guarantees": [
+        {
+          "type": "OneTimeGuarantee",
+          "description": "10-pull đầu tiên đảm bảo ít nhất 1 SR (hoặc cao hơn).",
+          "triggerCondition": "firstTenPull",
+          "guaranteedMinRarity": "SR"
+        }
+      ],
+      "costOverride": {
+        "tenPull": { "gem": 720, "note": "50% discount cho người mới" }
+      },
+      "maxUsage": 1,
+      "pityCounterKey": "pity_beginner",
+      "notes": "Sau khi dùng hết lượt, banner này bị khóa vĩnh viễn với tài khoản đó."
+    }
+  ]
+}

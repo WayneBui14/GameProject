@@ -1,0 +1,507 @@
+{
+  "$schema": "cards-schema",
+  "version": "1.0.0",
+  "cards": [
+    {
+      "id": "card_001",
+      "name": "Ignis Pup",
+      "element": "Fire",
+      "rarity": "N",
+      "baseStats": {
+        "hp": 220,
+        "atk": 55,
+        "def": 20,
+        "spd": 40
+      },
+      "growthRate": {
+        "hp": 12,
+        "atk": 4,
+        "def": 2,
+        "spd": 2
+      },
+      "skills": [
+        {
+          "id": "sk_ember",
+          "name": "Ember",
+          "type": "Active",
+          "cost": 1,
+          "power": 80,
+          "effect": null,
+          "description": "Phun tia lửa nhỏ, gây sát thương Fire 80% ATK."
+        }
+      ],
+      "passive": null,
+      "artwork": "ignis_pup",
+      "description": "Chú chó lửa mới bắt đầu hành trình.",
+      "craftRecipe": null,
+      "maxLevel": 20
+    },
+    {
+      "id": "card_002",
+      "name": "Aqua Sprite",
+      "element": "Water",
+      "rarity": "N",
+      "baseStats": {
+        "hp": 200,
+        "atk": 45,
+        "def": 30,
+        "spd": 35
+      },
+      "growthRate": {
+        "hp": 10,
+        "atk": 3,
+        "def": 3,
+        "spd": 2
+      },
+      "skills": [
+        {
+          "id": "sk_bubble",
+          "name": "Bubble Shot",
+          "type": "Active",
+          "cost": 1,
+          "power": 75,
+          "effect": null,
+          "description": "Bắn bong bóng nước, gây sát thương Water 75% ATK."
+        }
+      ],
+      "passive": null,
+      "artwork": "aqua_sprite",
+      "description": "Tinh linh nước sống ở suối trong.",
+      "craftRecipe": null,
+      "maxLevel": 20
+    },
+    {
+      "id": "card_003",
+      "name": "Leafy Scout",
+      "element": "Nature",
+      "rarity": "N",
+      "baseStats": {
+        "hp": 240,
+        "atk": 40,
+        "def": 35,
+        "spd": 30
+      },
+      "growthRate": {
+        "hp": 14,
+        "atk": 3,
+        "def": 3,
+        "spd": 1
+      },
+      "skills": [
+        {
+          "id": "sk_vine",
+          "name": "Vine Whip",
+          "type": "Active",
+          "cost": 1,
+          "power": 70,
+          "effect": {
+            "type": "Slow",
+            "chance": 0.2,
+            "duration": 1
+          },
+          "description": "Quật dây leo, 20% làm chậm mục tiêu 1 lượt."
+        }
+      ],
+      "passive": null,
+      "artwork": "leafy_scout",
+      "description": "Tinh thần rừng xanh, bền bỉ và kiên nhẫn.",
+      "craftRecipe": null,
+      "maxLevel": 20
+    },
+    {
+      "id": "card_004",
+      "name": "Volcanox",
+      "element": "Fire",
+      "rarity": "R",
+      "baseStats": {
+        "hp": 310,
+        "atk": 85,
+        "def": 30,
+        "spd": 50
+      },
+      "growthRate": {
+        "hp": 16,
+        "atk": 6,
+        "def": 2,
+        "spd": 3
+      },
+      "skills": [
+        {
+          "id": "sk_flamethrower",
+          "name": "Flamethrower",
+          "type": "Active",
+          "cost": 2,
+          "power": 110,
+          "effect": {
+            "type": "Burn",
+            "chance": 0.3,
+            "duration": 2,
+            "dotPercent": 0.08
+          },
+          "description": "Phun lửa mạnh, 30% gây Burn 2 lượt (8% HP/lượt)."
+        },
+        {
+          "id": "sk_heatwave",
+          "name": "Heat Wave",
+          "type": "Active",
+          "cost": 3,
+          "power": 90,
+          "effect": {
+            "type": "DefDown",
+            "chance": 0.5,
+            "stat": "def",
+            "percent": 0.2,
+            "duration": 2
+          },
+          "description": "Sóng nhiệt, 50% giảm DEF địch 20% trong 2 lượt."
+        }
+      ],
+      "passive": {
+        "id": "pv_fire_heart",
+        "name": "Fire Heart",
+        "description": "Khi HP < 30%, ATK tăng 25%."
+      },
+      "artwork": "volcanox",
+      "description": "Rồng lửa nhỏ với trái tim cuồng nhiệt.",
+      "craftRecipe": {
+        "materials": ["card_001", "card_001", "card_001"],
+        "additionalCost": { "coin": 500 }
+      },
+      "maxLevel": 40
+    },
+    {
+      "id": "card_005",
+      "name": "Tidalfin",
+      "element": "Water",
+      "rarity": "R",
+      "baseStats": {
+        "hp": 290,
+        "atk": 70,
+        "def": 50,
+        "spd": 45
+      },
+      "growthRate": {
+        "hp": 15,
+        "atk": 5,
+        "def": 4,
+        "spd": 2
+      },
+      "skills": [
+        {
+          "id": "sk_tidal_wave",
+          "name": "Tidal Wave",
+          "type": "Active",
+          "cost": 2,
+          "power": 100,
+          "effect": {
+            "type": "Cleanse",
+            "target": "self",
+            "description": "Tự xóa 1 debuff khi sử dụng."
+          },
+          "description": "Sóng thủy triều mạnh, đồng thời xóa 1 debuff cho mình."
+        }
+      ],
+      "passive": {
+        "id": "pv_deep_shield",
+        "name": "Deep Shield",
+        "description": "Mỗi đầu lượt, hồi 3% HP tối đa nếu không bị Burn/Poison."
+      },
+      "artwork": "tidalfin",
+      "description": "Cá kiếm thần biển sâu, bảo hộ đại dương.",
+      "craftRecipe": {
+        "materials": ["card_002", "card_002", "card_002"],
+        "additionalCost": { "coin": 500 }
+      },
+      "maxLevel": 40
+    },
+    {
+      "id": "card_006",
+      "name": "Thornback",
+      "element": "Nature",
+      "rarity": "R",
+      "baseStats": {
+        "hp": 350,
+        "atk": 65,
+        "def": 60,
+        "spd": 25
+      },
+      "growthRate": {
+        "hp": 18,
+        "atk": 4,
+        "def": 5,
+        "spd": 1
+      },
+      "skills": [
+        {
+          "id": "sk_thorn_armor",
+          "name": "Thorn Armor",
+          "type": "Active",
+          "cost": 2,
+          "power": 0,
+          "effect": {
+            "type": "Reflect",
+            "reflectPercent": 0.3,
+            "duration": 2
+          },
+          "description": "Dựng giáp gai, phản 30% sát thương nhận về trong 2 lượt."
+        }
+      ],
+      "passive": {
+        "id": "pv_overgrowth",
+        "name": "Overgrowth",
+        "description": "DEF tăng thêm 1 mỗi lượt chiến đấu (tối đa +10)."
+      },
+      "artwork": "thornback",
+      "description": "Rùa cổ đại bọc giáp cây xanh.",
+      "craftRecipe": {
+        "materials": ["card_003", "card_003", "card_003"],
+        "additionalCost": { "coin": 500 }
+      },
+      "maxLevel": 40
+    },
+    {
+      "id": "card_007",
+      "name": "Lunarex",
+      "element": "Light",
+      "rarity": "SR",
+      "baseStats": {
+        "hp": 420,
+        "atk": 110,
+        "def": 55,
+        "spd": 70
+      },
+      "growthRate": {
+        "hp": 20,
+        "atk": 7,
+        "def": 4,
+        "spd": 4
+      },
+      "skills": [
+        {
+          "id": "sk_holy_beam",
+          "name": "Holy Beam",
+          "type": "Active",
+          "cost": 2,
+          "power": 130,
+          "effect": {
+            "type": "Blind",
+            "chance": 0.4,
+            "duration": 1
+          },
+          "description": "Chùm sáng thiêng liêng, 40% gây Mù 1 lượt."
+        },
+        {
+          "id": "sk_radiance",
+          "name": "Radiance",
+          "type": "Active",
+          "cost": 4,
+          "power": 180,
+          "effect": null,
+          "description": "Bùng phát ánh sáng tối thượng, sát thương cực cao."
+        }
+      ],
+      "passive": {
+        "id": "pv_light_barrier",
+        "name": "Light Barrier",
+        "description": "Khi nhận đòn từ Dark, giảm 20% sát thương nhận vào."
+      },
+      "artwork": "lunarex",
+      "description": "Rồng ánh sáng hóa thân từ mặt trăng.",
+      "craftRecipe": null,
+      "maxLevel": 60
+    },
+    {
+      "id": "card_008",
+      "name": "Shadowmaw",
+      "element": "Dark",
+      "rarity": "SR",
+      "baseStats": {
+        "hp": 400,
+        "atk": 120,
+        "def": 40,
+        "spd": 80
+      },
+      "growthRate": {
+        "hp": 18,
+        "atk": 8,
+        "def": 3,
+        "spd": 5
+      },
+      "skills": [
+        {
+          "id": "sk_dark_claw",
+          "name": "Dark Claw",
+          "type": "Active",
+          "cost": 2,
+          "power": 120,
+          "effect": {
+            "type": "Lifesteal",
+            "percent": 0.2
+          },
+          "description": "Móng vuốt bóng tối, hút 20% sát thương gây ra thành HP."
+        },
+        {
+          "id": "sk_shadow_step",
+          "name": "Shadow Step",
+          "type": "Active",
+          "cost": 3,
+          "power": 160,
+          "effect": {
+            "type": "SPDDown",
+            "chance": 0.6,
+            "stat": "spd",
+            "percent": 0.3,
+            "duration": 2
+          },
+          "description": "Xuyên bóng tấn công, 60% giảm SPD địch 30% trong 2 lượt."
+        }
+      ],
+      "passive": {
+        "id": "pv_night_ambush",
+        "name": "Night Ambush",
+        "description": "Lượt đầu tiên mỗi trận, luôn tấn công trước (SPD coi là ×2)."
+      },
+      "artwork": "shadowmaw",
+      "description": "Ma sói bóng đêm, kẻ săn mồi thầm lặng.",
+      "craftRecipe": null,
+      "maxLevel": 60
+    },
+    {
+      "id": "card_009",
+      "name": "Stormcaller Ryu",
+      "element": "Neutral",
+      "rarity": "SSR",
+      "baseStats": {
+        "hp": 560,
+        "atk": 150,
+        "def": 80,
+        "spd": 90
+      },
+      "growthRate": {
+        "hp": 25,
+        "atk": 10,
+        "def": 5,
+        "spd": 5
+      },
+      "skills": [
+        {
+          "id": "sk_thunder_strike",
+          "name": "Thunder Strike",
+          "type": "Active",
+          "cost": 2,
+          "power": 140,
+          "effect": {
+            "type": "Paralyze",
+            "chance": 0.35,
+            "duration": 1
+          },
+          "description": "Sét đánh thẳng, 35% tê liệt mục tiêu 1 lượt."
+        },
+        {
+          "id": "sk_storm_surge",
+          "name": "Storm Surge",
+          "type": "Active",
+          "cost": 4,
+          "power": 200,
+          "effect": {
+            "type": "SPDBoost",
+            "target": "self",
+            "percent": 0.4,
+            "duration": 3
+          },
+          "description": "Giải phóng bão, tăng SPD bản thân 40% trong 3 lượt."
+        },
+        {
+          "id": "sk_eye_of_storm",
+          "name": "Eye of Storm",
+          "type": "Active",
+          "cost": 5,
+          "power": 280,
+          "effect": {
+            "type": "AllHit",
+            "description": "Luôn trúng, bỏ qua hiệu ứng né tránh."
+          },
+          "description": "Mắt bão — đòn tối thượng không thể né."
+        }
+      ],
+      "passive": {
+        "id": "pv_conductor",
+        "name": "Conductor",
+        "description": "Kỹ năng Paralyze/Slow từ bất kỳ nguồn nào kéo dài thêm 1 lượt."
+      },
+      "artwork": "stormcaller_ryu",
+      "description": "Rồng vũ trụ điều khiển sấm chớp và bão tố.",
+      "craftRecipe": null,
+      "maxLevel": 80
+    },
+    {
+      "id": "card_010",
+      "name": "Emberlord Kairos",
+      "element": "Fire",
+      "rarity": "UR",
+      "baseStats": {
+        "hp": 750,
+        "atk": 200,
+        "def": 100,
+        "spd": 100
+      },
+      "growthRate": {
+        "hp": 35,
+        "atk": 14,
+        "def": 7,
+        "spd": 6
+      },
+      "skills": [
+        {
+          "id": "sk_inferno",
+          "name": "Inferno",
+          "type": "Active",
+          "cost": 3,
+          "power": 180,
+          "effect": {
+            "type": "Burn",
+            "chance": 0.6,
+            "duration": 3,
+            "dotPercent": 0.1
+          },
+          "description": "Nghiệp lửa hủy diệt, 60% Burn 3 lượt (10% HP/lượt)."
+        },
+        {
+          "id": "sk_phoenix_wing",
+          "name": "Phoenix Wing",
+          "type": "Active",
+          "cost": 4,
+          "power": 220,
+          "effect": {
+            "type": "Revive",
+            "chance": 0.25,
+            "reviveHpPercent": 0.5
+          },
+          "description": "Cánh phụng hoàng — 25% hồi sinh với 50% HP nếu ngã."
+        },
+        {
+          "id": "sk_solar_flare",
+          "name": "Solar Flare",
+          "type": "Active",
+          "cost": 6,
+          "power": 350,
+          "effect": {
+            "type": "BurnAll",
+            "duration": 3,
+            "dotPercent": 0.12
+          },
+          "description": "Bùng nổ mặt trời — đòn tối thượng, Burn toàn bộ kẻ địch."
+        }
+      ],
+      "passive": {
+        "id": "pv_eternal_flame",
+        "name": "Eternal Flame",
+        "description": "Khi kẻ địch bị Burn, ATK của Kairos tăng 15%. Có thể stack với nhiều mục tiêu."
+      },
+      "artwork": "emberlord_kairos",
+      "description": "Chúa tể lửa vĩnh cửu — ngọn lửa không bao giờ tắt.",
+      "craftRecipe": null,
+      "maxLevel": 100
+    }
+  ]
+}

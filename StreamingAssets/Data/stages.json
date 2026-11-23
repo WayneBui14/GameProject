@@ -1,0 +1,368 @@
+{
+  "$schema": "stages-schema",
+  "version": "1.0.0",
+  "chapters": [
+    {
+      "id": "ch_01",
+      "name": "Chương 1: Rừng Khởi Đầu",
+      "description": "Hành trình đầu tiên của người triệu hồi — rừng nhỏ ven làng.",
+      "stages": [
+        {
+          "id": "stage_01_01",
+          "name": "Lối Mòn Xanh",
+          "chapterId": "ch_01",
+          "order": 1,
+          "difficulty": "Easy",
+          "recommendedPower": 500,
+          "staminaCost": 3,
+          "firstClearRewards": [
+            { "type": "gem",       "amount": 50 },
+            { "type": "card",      "cardId": "card_001" },
+            { "type": "coin",      "amount": 200 }
+          ],
+          "repeatRewards": [
+            { "type": "coin",      "amount": 80, "dropRate": 1.0 },
+            { "type": "expPotionS","amount": 1,  "dropRate": 0.6 },
+            { "type": "craftMat",  "matId": "mat_leaf_shard", "amount": 1, "dropRate": 0.4 }
+          ],
+          "waves": [
+            {
+              "waveIndex": 1,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_sprout_a",
+                  "name": "Sprout",
+                  "element": "Nature",
+                  "level": 1,
+                  "baseStats": { "hp": 160, "atk": 30, "def": 15, "spd": 20 },
+                  "skills": ["sk_vine"],
+                  "aiType": "Aggressive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 20, "dropRate": 1.0 },
+                    { "type": "craftMat", "matId": "mat_leaf_shard", "amount": 1, "dropRate": 0.3 }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveIndex": 2,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_sprout_a",
+                  "name": "Sprout",
+                  "element": "Nature",
+                  "level": 1,
+                  "baseStats": { "hp": 160, "atk": 30, "def": 15, "spd": 20 },
+                  "skills": ["sk_vine"],
+                  "aiType": "Aggressive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 20, "dropRate": 1.0 },
+                    { "type": "craftMat", "matId": "mat_leaf_shard", "amount": 1, "dropRate": 0.3 }
+                  ]
+                },
+                {
+                  "enemyId": "enemy_sprout_b",
+                  "name": "Elder Sprout",
+                  "element": "Nature",
+                  "level": 2,
+                  "baseStats": { "hp": 200, "atk": 38, "def": 20, "spd": 18 },
+                  "skills": ["sk_vine", "sk_thorn_armor"],
+                  "aiType": "Defensive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 35, "dropRate": 1.0 },
+                    { "type": "expPotionS", "amount": 1, "dropRate": 0.5 }
+                  ]
+                }
+              ]
+            }
+          ],
+          "environment": {
+            "background": "forest_path",
+            "music": "bgm_peaceful_forest",
+            "elementBonus": {
+              "element": "Nature",
+              "bonus": "defBoost",
+              "percent": 0.1,
+              "description": "Địa hình rừng: thẻ Nature được +10% DEF."
+            }
+          }
+        },
+        {
+          "id": "stage_01_02",
+          "name": "Suối Nhỏ",
+          "chapterId": "ch_01",
+          "order": 2,
+          "difficulty": "Easy",
+          "recommendedPower": 700,
+          "staminaCost": 3,
+          "firstClearRewards": [
+            { "type": "gem",       "amount": 50 },
+            { "type": "card",      "cardId": "card_002" },
+            { "type": "coin",      "amount": 250 }
+          ],
+          "repeatRewards": [
+            { "type": "coin",      "amount": 100, "dropRate": 1.0 },
+            { "type": "expPotionS","amount": 1,   "dropRate": 0.5 },
+            { "type": "craftMat",  "matId": "mat_water_pearl", "amount": 1, "dropRate": 0.4 }
+          ],
+          "waves": [
+            {
+              "waveIndex": 1,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_pebble_fish",
+                  "name": "Pebble Fish",
+                  "element": "Water",
+                  "level": 2,
+                  "baseStats": { "hp": 180, "atk": 35, "def": 25, "spd": 30 },
+                  "skills": ["sk_bubble"],
+                  "aiType": "Balanced",
+                  "dropTable": [
+                    { "type": "coin", "amount": 25, "dropRate": 1.0 },
+                    { "type": "craftMat", "matId": "mat_water_pearl", "amount": 1, "dropRate": 0.3 }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveIndex": 2,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_pebble_fish",
+                  "name": "Pebble Fish",
+                  "element": "Water",
+                  "level": 2,
+                  "baseStats": { "hp": 180, "atk": 35, "def": 25, "spd": 30 },
+                  "skills": ["sk_bubble"],
+                  "aiType": "Balanced",
+                  "dropTable": [
+                    { "type": "coin", "amount": 25, "dropRate": 1.0 }
+                  ]
+                },
+                {
+                  "enemyId": "enemy_creek_sprite",
+                  "name": "Creek Sprite",
+                  "element": "Water",
+                  "level": 3,
+                  "baseStats": { "hp": 220, "atk": 42, "def": 30, "spd": 35 },
+                  "skills": ["sk_bubble", "sk_tidal_wave"],
+                  "aiType": "Healer",
+                  "dropTable": [
+                    { "type": "coin", "amount": 40, "dropRate": 1.0 },
+                    { "type": "expPotionS", "amount": 1, "dropRate": 0.6 }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveIndex": 3,
+              "isBoss": true,
+              "enemies": [
+                {
+                  "enemyId": "boss_riverking",
+                  "name": "River King",
+                  "element": "Water",
+                  "level": 4,
+                  "isBoss": true,
+                  "baseStats": { "hp": 650, "atk": 60, "def": 45, "spd": 28 },
+                  "skills": ["sk_tidal_wave", "sk_bubble"],
+                  "aiType": "Defensive",
+                  "bossAbility": {
+                    "id": "babs_tide_shield",
+                    "name": "Tide Shield",
+                    "triggerCondition": "hpBelow50Percent",
+                    "effect": {
+                      "type": "DefBoost",
+                      "percent": 0.5,
+                      "duration": 3
+                    },
+                    "description": "Khi HP xuống dưới 50%, tự tăng DEF 50% trong 3 lượt."
+                  },
+                  "dropTable": [
+                    { "type": "coin",       "amount": 150, "dropRate": 1.0 },
+                    { "type": "expPotionM", "amount": 1,   "dropRate": 1.0 },
+                    { "type": "craftMat",   "matId": "mat_water_pearl", "amount": 3, "dropRate": 1.0 }
+                  ]
+                }
+              ]
+            }
+          ],
+          "environment": {
+            "background": "forest_creek",
+            "music": "bgm_flowing_water",
+            "elementBonus": {
+              "element": "Water",
+              "bonus": "spdBoost",
+              "percent": 0.1,
+              "description": "Địa hình suối nước: thẻ Water được +10% SPD."
+            }
+          }
+        },
+        {
+          "id": "stage_01_03",
+          "name": "Đỉnh Núi Lửa Nhỏ",
+          "chapterId": "ch_01",
+          "order": 3,
+          "difficulty": "Normal",
+          "recommendedPower": 1000,
+          "staminaCost": 5,
+          "firstClearRewards": [
+            { "type": "gem",       "amount": 100 },
+            { "type": "ticket",    "ticketType": "ticket_basic", "amount": 2 },
+            { "type": "card",      "cardId": "card_004" },
+            { "type": "coin",      "amount": 400 }
+          ],
+          "repeatRewards": [
+            { "type": "coin",      "amount": 130, "dropRate": 1.0 },
+            { "type": "expPotionM","amount": 1,   "dropRate": 0.4 },
+            { "type": "craftMat",  "matId": "mat_flame_core",  "amount": 1, "dropRate": 0.4 },
+            { "type": "craftMat",  "matId": "mat_fire_shard",  "amount": 1, "dropRate": 0.6 }
+          ],
+          "waves": [
+            {
+              "waveIndex": 1,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_ember_bat",
+                  "name": "Ember Bat",
+                  "element": "Fire",
+                  "level": 4,
+                  "baseStats": { "hp": 200, "atk": 50, "def": 15, "spd": 60 },
+                  "skills": ["sk_ember"],
+                  "aiType": "Aggressive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 30, "dropRate": 1.0 },
+                    { "type": "craftMat", "matId": "mat_fire_shard", "amount": 1, "dropRate": 0.4 }
+                  ]
+                },
+                {
+                  "enemyId": "enemy_ember_bat",
+                  "name": "Ember Bat",
+                  "element": "Fire",
+                  "level": 4,
+                  "baseStats": { "hp": 200, "atk": 50, "def": 15, "spd": 60 },
+                  "skills": ["sk_ember"],
+                  "aiType": "Aggressive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 30, "dropRate": 1.0 }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveIndex": 2,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_lava_hound",
+                  "name": "Lava Hound",
+                  "element": "Fire",
+                  "level": 5,
+                  "baseStats": { "hp": 300, "atk": 65, "def": 30, "spd": 45 },
+                  "skills": ["sk_ember", "sk_flamethrower"],
+                  "aiType": "Aggressive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 55, "dropRate": 1.0 },
+                    { "type": "craftMat", "matId": "mat_fire_shard", "amount": 2, "dropRate": 0.6 }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveIndex": 3,
+              "isBoss": false,
+              "enemies": [
+                {
+                  "enemyId": "enemy_lava_hound",
+                  "name": "Lava Hound",
+                  "element": "Fire",
+                  "level": 5,
+                  "baseStats": { "hp": 300, "atk": 65, "def": 30, "spd": 45 },
+                  "skills": ["sk_ember", "sk_flamethrower"],
+                  "aiType": "Aggressive",
+                  "dropTable": [
+                    { "type": "coin", "amount": 55, "dropRate": 1.0 }
+                  ]
+                },
+                {
+                  "enemyId": "enemy_cinder_mage",
+                  "name": "Cinder Mage",
+                  "element": "Fire",
+                  "level": 5,
+                  "baseStats": { "hp": 250, "atk": 75, "def": 20, "spd": 50 },
+                  "skills": ["sk_flamethrower", "sk_heatwave"],
+                  "aiType": "Debuffer",
+                  "dropTable": [
+                    { "type": "coin", "amount": 70, "dropRate": 1.0 },
+                    { "type": "craftMat", "matId": "mat_flame_core", "amount": 1, "dropRate": 0.3 }
+                  ]
+                }
+              ]
+            },
+            {
+              "waveIndex": 4,
+              "isBoss": true,
+              "enemies": [
+                {
+                  "enemyId": "boss_ignivore",
+                  "name": "Ignivore — Chúa Núi Lửa",
+                  "element": "Fire",
+                  "level": 7,
+                  "isBoss": true,
+                  "baseStats": { "hp": 1200, "atk": 95, "def": 55, "spd": 40 },
+                  "skills": ["sk_flamethrower", "sk_heatwave", "sk_ember"],
+                  "aiType": "BossPattern",
+                  "bossPattern": [
+                    { "turn": 1, "action": "sk_ember" },
+                    { "turn": 2, "action": "sk_flamethrower" },
+                    { "turn": 3, "action": "sk_heatwave" },
+                    { "turn": 4, "action": "babs_magma_burst" }
+                  ],
+                  "bossAbility": {
+                    "id": "babs_magma_burst",
+                    "name": "Magma Burst",
+                    "triggerCondition": "every4Turns",
+                    "effect": {
+                      "type": "BurnAll",
+                      "duration": 2,
+                      "dotPercent": 0.08
+                    },
+                    "description": "Mỗi 4 lượt, Ignivore bùng nổ dung nham — Burn toàn bộ thẻ người chơi 2 lượt."
+                  },
+                  "dropTable": [
+                    { "type": "coin",       "amount": 300,  "dropRate": 1.0 },
+                    { "type": "expPotionM", "amount": 2,    "dropRate": 1.0 },
+                    { "type": "craftMat",   "matId": "mat_flame_core",  "amount": 2, "dropRate": 1.0 },
+                    { "type": "craftMat",   "matId": "mat_fire_shard",  "amount": 3, "dropRate": 1.0 },
+                    { "type": "gem",        "amount": 20,   "dropRate": 0.5 }
+                  ]
+                }
+              ]
+            }
+          ],
+          "environment": {
+            "background": "volcanic_peak",
+            "music": "bgm_volcanic_tension",
+            "elementBonus": {
+              "element": "Fire",
+              "bonus": "atkBoost",
+              "percent": 0.15,
+              "description": "Địa hình núi lửa: thẻ Fire được +15% ATK."
+            },
+            "hazard": {
+              "type": "LavaTile",
+              "description": "Mỗi đầu lượt, cả hai phía nhận 2% HP thiệt hại (tự nhiên từ dung nham).",
+              "damagePercentPerTurn": 0.02,
+              "affectedSide": "Both"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
