@@ -84,6 +84,8 @@ namespace CardGame.Data.Definitions
         public GrowthRate    GrowthRate;
         public List<SkillDef> Skills;
         public PassiveDef    Passive;      // Nullable
+        public string        Artwork;      // Asset key, e.g. "ignis_pup"
+        public string        Description;
         public int           MaxLevel;
 
         // ── Helper ──────────────────────────────────────────────────────

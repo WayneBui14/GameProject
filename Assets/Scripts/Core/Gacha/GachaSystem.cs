@@ -116,7 +116,7 @@ namespace CardGame.Core.Gacha
         /// <summary>Quay 1 lần.</summary>
         public Result<GachaResult> PullSingle(
             GachaPoolDef pool,
-            Dictionary<string, CardDef> catalog,
+            IReadOnlyDictionary<string, CardDef> catalog,
             PityState pityState)
         {
             if (!Validate(pool, pityState, out string err))
@@ -130,7 +130,7 @@ namespace CardGame.Core.Gacha
             {
                 Pulls        = new List<SinglePullResult> { singleResult },
                 NewPityState = state,
-                GemSpent     = _cfg.SinglePullCostGem,
+                GemSpent     = pool.GetSinglePullCost(_cfg),
                 IsSuccess    = true
             };
             return Result<GachaResult>.Ok(gr);
@@ -139,7 +139,7 @@ namespace CardGame.Core.Gacha
         /// <summary>Quay 10 lần.</summary>
         public Result<GachaResult> PullTen(
             GachaPoolDef pool,
-            Dictionary<string, CardDef> catalog,
+            IReadOnlyDictionary<string, CardDef> catalog,
             PityState pityState)
         {
             if (!Validate(pool, pityState, out string err))
@@ -162,7 +162,7 @@ namespace CardGame.Core.Gacha
             {
                 Pulls        = pulls,
                 NewPityState = state,
-                GemSpent     = _cfg.TenPullCostGem,
+                GemSpent     = pool.GetTenPullCost(_cfg),
                 IsSuccess    = true
             };
             return Result<GachaResult>.Ok(gr);
@@ -171,7 +171,7 @@ namespace CardGame.Core.Gacha
         // ── Core Pull Execution ────────────────────────────────────────────
 
         private SinglePullResult ExecutePull(
-            GachaPoolDef pool, Dictionary<string, CardDef> catalog, PityState state)
+            GachaPoolDef pool, IReadOnlyDictionary<string, CardDef> catalog, PityState state)
         {
             int counterBefore = state.PullsSinceLastSsrPlus;
 
@@ -203,13 +203,13 @@ namespace CardGame.Core.Gacha
 
         private (Rarity, PityTriggerType) DetermineRarity(GachaPoolDef pool, PityState state)
         {
+            // UR pity ưu tiên trước: vừa đảm bảo UR ở mốc 180, vừa thỏa mãn SSR+ ở mốc 90
+            if (state.PullsSinceLastUr >= _cfg.UrPityThreshold)
+                return (Rarity.UR, PityTriggerType.UrPity);
+
             // Hard pity: SSR guaranteed
             if (state.PullsSinceLastSsrPlus >= _cfg.HardPityThreshold)
                 return (Rarity.SSR, PityTriggerType.HardPity);
-
-            // UR pity: UR guaranteed
-            if (state.PullsSinceLastUr >= _cfg.UrPityThreshold)
-                return (Rarity.UR, PityTriggerType.UrPity);
 
             // Build adjusted rate table
             var rates = BuildAdjustedRates(pool, state);
@@ -293,7 +293,7 @@ namespace CardGame.Core.Gacha
         // ── Card Selection ─────────────────────────────────────────────────
 
         private (CardDef card, bool isFeatured) PickCard(
-            GachaPoolDef pool, Dictionary<string, CardDef> catalog,
+            GachaPoolDef pool, IReadOnlyDictionary<string, CardDef> catalog,
             Rarity rarity, PityTriggerType pityType)
         {
             // UR pity → check featured guarantee
@@ -325,14 +325,16 @@ namespace CardGame.Core.Gacha
         {
             if (pool.Guarantees == null) return null;
             var g = pool.Guarantees.FirstOrDefault(
-                x => x.Type == "FeaturedGuarantee" && x.GuaranteePercent >= 1.0);
+                x => x.Type == "FeaturedGuarantee"
+                     && x.GuaranteePercent >= 1.0
+                     && (!x.TargetRarity.HasValue || x.TargetRarity.Value == rarity));
             return g?.FeaturedCardId;
         }
 
         // ── 10-Pull Guarantee ──────────────────────────────────────────────
 
         private void ApplyFirstTenGuarantee(
-            GachaPoolDef pool, Dictionary<string, CardDef> catalog,
+            GachaPoolDef pool, IReadOnlyDictionary<string, CardDef> catalog,
             List<SinglePullResult> pulls, PityState state)
         {
             var gdef = pool.Guarantees?.FirstOrDefault(

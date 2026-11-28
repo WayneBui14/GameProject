@@ -19,6 +19,7 @@ namespace CardGame.Data.Definitions
     {
         public string Type;                  // "FeaturedGuarantee"|"FirstTimePull"|"OneTimeGuarantee"
         public string TriggerCondition;      // "firstTenPull"|…
+        public Rarity? TargetRarity;         // Nullable (e.g. UR for FeaturedGuarantee)
         public Rarity GuaranteedMinRarity;
         public string FeaturedCardId;        // Nullable
         public double GuaranteePercent;      // 1.0 = 100% featured khi rarity đó rơi
@@ -32,11 +33,20 @@ namespace CardGame.Data.Definitions
         public string                          Name;
         public string                          Type;       // "Permanent"|"Limited"|"Beginner"
         public bool                            IsActive;
+        public string                          Description;
         public List<GachaRateEntry>            RateTable;
         public Dictionary<Rarity, List<string>> CardPool;  // Rarity → list of CardDef.Id
         public List<GachaGuaranteeDef>         Guarantees;
         public string                          PityCounterKey;
         public int                             MaxUsage;   // 0 = unlimited
+        public int                             SinglePullCostOverride; // 0 = dùng mặc định
+        public int                             TenPullCostOverride;    // 0 = dùng mặc định
+
+        public int GetSinglePullCost(PityConfig cfg) =>
+            SinglePullCostOverride > 0 ? SinglePullCostOverride : (cfg?.SinglePullCostGem ?? 160);
+
+        public int GetTenPullCost(PityConfig cfg) =>
+            TenPullCostOverride > 0 ? TenPullCostOverride : (cfg?.TenPullCostGem ?? 1440);
     }
 
     [Serializable]
